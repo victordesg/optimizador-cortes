@@ -9,19 +9,12 @@ st.set_page_config(page_title="Optimizador Cerrajería UAHE", layout="wide")
 st.title("🏗️ Optimizador de Cortes, Combinaciones Exactas y Empalmes")
 
 if "despiece" not in st.session_state:
-    st.session_state.despiece = pd.DataFrame({
-        "Perfil": list(("P. Aleta nº1 (PDS 26)",) * 9),
-        "Referencia": list(("Pieza 950", "Pieza 918", "Pieza 2191", "Pieza 2028", "Pieza 5410", "Pieza 5435", "Pieza 5425", "Pieza 4998", "Pieza 4697")),
-        "Posición Sierra": list(("Tumbado (Cara Ancha)",) * 9),
-        "Medida (mm)": list((950.0, 918.0, 2191.0, 2028.0, 5410.0, 5435.0, 5425.0, 4998.0, 4697.0)),
-        "Tipo Medida": list(("Pico Largo - Pico Largo",) * 9),
-        "Cantidad": list((22, 2, 2, 2, 4, 2, 2, 2, 2)),
-        "Grado Izq (°)": list((45.0,) * 9),
-        "Grado Der (°)": list((45.0,) * 9),
-        "Forma": list(("Trapecio (/\\)",) * 9),
-        "Guarda Mano": list((True,) * 9),
-        "Admite Empalme": list((True, False, False, False, False, False, False, False, False)),
-    })
+    st.session_state.despiece = pd.DataFrame(columns=list((
+        "Perfil", "Referencia", "Posición Sierra", "Medida (mm)",
+        "Tipo Medida", "Cantidad", "Grado Izq (°)", "Grado Der (°)",
+        "Forma", "Guarda Mano", "Admite Empalme"
+    )))
+
 
 st.sidebar.header("1. Parámetros de Sierra y Barras")
 largo_tubos = st.sidebar.number_input("Largo barra Tubos / PDS / Comerciales (mm)", 100, 24000, 6000, 500)
@@ -153,6 +146,10 @@ config_col = {
     "Guarda Mano": st.column_config.CheckboxColumn("Guarda Mano"),
     "Admite Empalme": st.column_config.CheckboxColumn("Admite Empalme"),
 }
+if st.button("🗑️ Limpiar Tabla"):
+    st.session_state.despiece = st.session_state.despiece.iloc[0:0]
+    st.rerun()
+
 tabla_piezas = st.data_editor(st.session_state.despiece, column_config=config_col, num_rows="dynamic", use_container_width=True)
 
 if st.button("🚀 Calcular Cortes Máxima Optimización y PDF", type="primary"):
