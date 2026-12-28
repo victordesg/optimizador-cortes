@@ -4,7 +4,8 @@ import matplotlib.patches as patches
 from fpdf import FPDF
 
 def longitud_chaflan(cara_corte, grados):
-    return 0.0 if (cara_corte <= 0 or grados >= 89.9 or grados <= 10.0) else cara_corte / math.tan(math.radians(grados))
+def longitud_chaflan(cara_corte, grados):
+    return 0.0 if (cara_corte <= 0 or grados >= 89.9 or grados <= 0.5) else cara_corte / math.tan(math.radians(grados))
 
 def convertir_a_pico_largo(medida, tipo_medida, ang_izq, ang_der, cara_corte, forma):
     if tipo_medida == "Pico Largo - Pico Largo" or cara_corte <= 0:
