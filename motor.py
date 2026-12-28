@@ -4,7 +4,6 @@ import matplotlib.patches as patches
 from fpdf import FPDF
 
 def longitud_chaflan(cara_corte, grados):
-def longitud_chaflan(cara_corte, grados):
     return 0.0 if (cara_corte <= 0 or grados >= 89.9 or grados <= 0.5) else cara_corte / math.tan(math.radians(grados))
 
 def convertir_a_pico_largo(medida, tipo_medida, ang_izq, ang_der, cara_corte, forma):
@@ -44,12 +43,9 @@ def dibujar_barra(largo_barra, despunte, grosor_disco, piezas, retal):
     fig, ax = plt.subplots(figsize=(12, 1.45))
     colores = list(("#1F618D", "#1E8449", "#B9770E", "#6C3483", "#A93226", "#117864"))
     ax.add_patch(patches.Rectangle((0, 0), largo_barra, 1, facecolor="#E5E7E9", edgecolor="#7F8C8D", linewidth=1))
-    
-    # Si la primera pieza lleva corte inclinado, el propio corte ya sanea la punta sin gastar despunte recto extra
     desp_real = 0.0 if (piezas and piezas[0]["a_izq"] < 89.0) else despunte
     if desp_real > 0:
         ax.add_patch(patches.Rectangle((0, 0), desp_real, 1, facecolor="#424949", edgecolor="black", linewidth=0.5))
-    
     pos_x, inc, invertida = desp_real, largo_barra * 0.016, False
     for idx, p in enumerate(piezas):
         ahorro, saneado, unico = p.get("ahorro", 0.0), p.get("saneado", 0.0), p.get("corte_unico", False)
